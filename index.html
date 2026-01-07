@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vår Resa Tillsammans</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* Import Fonts - Already linked via <link> tags, but keeping @import just in case */
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400&display=swap');
+
+        :root {
+            /* Color Palette */
+            --bg-gradient-start: #f8cdda;
+            /* Light Pink */
+            --bg-gradient-end: #d9abf1;
+            /* Light Purple */
+            --text-color: #4b0082;
+            /* Indigo / Deep Purple */
+            --accent-color: #c71585;
+            /* Medium Violet Red */
+            --heart-color: #ff79ac;
+            /* Brighter Pink */
+            --shadow-color: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+            color: var(--text-color);
+            overflow: hidden;
+            /* Hide scrollbars caused by off-screen hearts */
+            position: relative;
+            /* Needed for absolute positioning of hearts */
+        }
+
+        .container {
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.7);
+            /* Semi-transparent white */
+            padding: 40px 60px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px var(--shadow-color);
+            z-index: 1;
+            /* Ensure content is above animation */
+            max-width: 90%;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5em;
+            /* Responsive font size */
+            color: var(--accent-color);
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px var(--shadow-color);
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .counter-display {
+            margin-bottom: 20px;
+        }
+
+        #days-count {
+            font-size: 6em;
+            /* Large number */
+            font-weight: 700;
+            /* Bolder number */
+            color: var(--accent-color);
+            line-height: 1;
+            display: inline-block;
+            /* Keep number and text together */
+            margin-right: 15px;
+            text-shadow: 2px 2px 5px var(--shadow-color);
+        }
+
+        .days-text {
+            font-size: 1.8em;
+            font-weight: 300;
+            vertical-align: baseline;
+            /* Align with bottom of number */
+        }
+
+        .start-date-text {
+            font-size: 1em;
+            font-style: italic;
+            font-weight: 300;
+        }
+
+        #start-date {
+            font-weight: 400;
+            /* Slightly bolder date */
+        }
+
+        /* --- Animation --- */
+        .animation-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            /* Allow clicks to pass through */
+            overflow: hidden;
+            z-index: 0;
+            /* Behind the content */
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            /* Start below the screen */
+            width: 20px;
+            height: 20px;
+            opacity: 0;
+            /* Start invisible */
+            background-color: var(--heart-color);
+            /* Create heart shape using pseudo-elements */
+            transform: rotate(-45deg);
+            animation-name: floatUp;
+            animation-timing-function: linear;
+            /* Consistent upward speed */
+            animation-iteration-count: infinite;
+            /* Duration and delay set by JavaScript */
+        }
+
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--heart-color);
+        }
+
+        .heart::before {
+            top: -10px;
+            left: 0;
+        }
+
+        .heart::after {
+            top: 0;
+            left: 10px;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(-45deg) scale(0.8);
+                opacity: 0.7;
+            }
+
+            50% {
+                /* Add a slight horizontal wobble */
+                transform: translateY(-50vh) translateX(15px) rotate(-45deg) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                /* Move completely off screen */
+                transform: translateY(-105vh) translateX(-10px) rotate(-45deg) scale(0.8);
+                opacity: 0;
+            }
+        }
+
+        /* --- Responsive Adjustments --- */
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 40px;
+            }
+
+            h1 {
+                font-size: 2.8em;
+            }
+
+            #days-count {
+                font-size: 4.5em;
+            }
+
+            .days-text {
+                font-size: 1.5em;
+            }
+
+            .subtitle,
+            .start-date-text {
+                font-size: 1em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px 25px;
+                margin: 15px;
+                /* Add some margin on small screens */
+                max-width: calc(100% - 30px);
+            }
+
+            h1 {
+                font-size: 2.2em;
+            }
+
+            #days-count {
+                font-size: 3.5em;
+                margin-right: 10px;
+            }
+
+            .days-text {
+                font-size: 1.2em;
+            }
+
+            .subtitle,
+            .start-date-text {
+                font-size: 0.9em;
+            }
+
+            /* Reduce heart size slightly on small screens */
+            .heart,
+            .heart::before,
+            .heart::after {
+                width: 15px;
+                height: 15px;
+            }
+
+            .heart::before {
+                top: -7px;
+            }
+
+            .heart::after {
+                top: 0;
+                left: 7px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Vår resa tillsammans</h1>
+        <p class="subtitle">Sedan dagen då allt började...</p>
+        <div class="counter-display">
+            <span id="days-count">...</span>
+            <span class="days-text">dagar</span>
+        </div>
+        <p class="start-date-text">
+            har gått sedan <span id="start-date">datum</span>.
+        </p>
+         <p class="subtitle">
+            Bosse ❤️ Carina 
+        </p>
+    </div>
+
+    <div class="animation-container">
+        <!-- Animated hearts will be added here by JavaScript -->
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- Configuration ---
+            // <<< CHANGE THIS DATE to your special date (YYYY-MM-DD format) >>>
+            const targetDateString = "2020-06-20"; // Example Date
+
+            // <<< CHANGE THESE VALUES to adjust animation >>>
+            const numberOfHearts = 25;       // How many hearts are animated
+            const baseAnimationSpeedSeconds = 20; // Average time (in seconds) for a heart to float up
+                                                 // Lower number = faster animation
+            // --- End Configuration ---
+
+
+            // --- Date Calculation ---
+            const targetDate = new Date(targetDateString);
+            const today = new Date();
+
+            // Set hours to 0 to compare dates only, not times
+            targetDate.setHours(0, 0, 0, 0);
+            today.setHours(0, 0, 0, 0);
+
+            const diffTime = Math.abs(today - targetDate); // Use Math.abs to ensure positive difference
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); // Calculate days
+
+            // --- DOM Elements ---
+            const daysCountElement = document.getElementById('days-count');
+            const startDateElement = document.getElementById('start-date');
+            const animationContainer = document.querySelector('.animation-container');
+
+            // --- Display Update ---
+            if (daysCountElement) {
+                 // Animate the number counting up (optional, but nice)
+                let currentCount = 0;
+                const step = Math.max(1, Math.floor(diffDays / 50)); // Adjust step for faster/slower count-up
+                const interval = setInterval(() => {
+                    currentCount += step;
+                    if (currentCount >= diffDays) {
+                        daysCountElement.textContent = diffDays;
+                        clearInterval(interval);
+                    } else {
+                         daysCountElement.textContent = currentCount;
+                    }
+                }, 50); // Update every 20ms
+                // If you don't want the count-up animation, just use:
+                // daysCountElement.textContent = diffDays;
+            } else {
+                console.error("Element with ID 'days-count' not found.");
+            }
+
+            if (startDateElement) {
+                // Format the date nicely in Swedish
+                const options = { year: 'numeric', month: 'long', day: 'numeric' };
+                startDateElement.textContent = targetDate.toLocaleDateString('sv-SE', options);
+            } else {
+                console.error("Element with ID 'start-date' not found.");
+            }
+
+
+            // --- Animation Creation ---
+            if (animationContainer) {
+                for (let i = 0; i < numberOfHearts; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+
+                    // Randomize properties for each heart
+                    const randomLeft = Math.random() * 100; // % across the width
+                     // Vary duration +/- 40% of base speed (Adjusted range slightly)
+                    const randomDuration = (Math.random() * baseAnimationSpeedSeconds * 0.8) + (baseAnimationSpeedSeconds * 0.6);
+                    // Random delay so they don't all start together
+                    const randomDelay = Math.random() * baseAnimationSpeedSeconds;
+                    // Slight size variation
+                    const randomScale = Math.random() * 0.4 + 0.8; // Scale between 0.8 and 1.2
+
+
+                    heart.style.left = `${randomLeft}%`;
+                    heart.style.animationDuration = `${randomDuration}s`;
+                    heart.style.animationDelay = `${randomDelay}s`;
+                    // Apply initial scale AND the base rotation needed for the heart shape
+                    heart.style.transform = `scale(${randomScale}) rotate(-45deg)`;
+
+
+                    animationContainer.appendChild(heart);
+                }
+            } else {
+                 console.error("Element with class 'animation-container' not found.");
+            }
+
+        });
+    </script>
+</body>
+
+</html>
